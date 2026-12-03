@@ -606,3 +606,8 @@ img.shot {
   transform: scale(0.8);
   transform-origin: top center;
 }
+
+.slidev-layout table.res-table td.win { color: var(--green); font-weight: 700; }
+.slidev-layout table.res-table td.bad { color: var(--red); }
+.slidev-layout table.res-table td,
+.slidev-layout table.res-table th { padding-top: 0.2rem; padding-bottom: 0.2rem; white-space: nowrap; }

@@ -167,7 +167,7 @@ npm run pilot -- h7 <single> <pooled>
   <div class="panel dim"><div class="head"><tabler-user-check class="icon c-red" /> Human blind labeller</div><p class="small">Replace the AI labeller for a true inter-rater κ.</p></div>
 </div>
 
-<div class="key mt-3 small">Also on the list: other languages through tree-sitter, response caching, and per-session cost budgets.</div>
+<div class="key mt-3 small">Also on the list: the DeepSeek comparison on all 14 items (its runner is in an unmerged stash), reporting secondary categories in single mode, and latency under 10 s (H6).</div>
 
 ---
 
@@ -220,7 +220,7 @@ flowchart LR
 </div>
 
 <div class="grid grid-cols-2 gap-4 mt-3 items-center">
-  <div class="key small">Why it should help: re-scoring Sprint 1 by the model's <b>reported</b> category lifted F1 from 26.7% to 67% (exploratory). Single mode makes that the design, and H7 tests it.</div>
+  <div class="key small">Why: re-scoring Sprint 1 by the model's <b>reported</b> category lifted F1 from 26.7% to 67% (exploratory). Single mode makes that the design, and Sprint 2 confirmed it: H7 passes.</div>
   <div class="small c-text2">Automation and compliance-readiness are out of scope for single mode: a single class cannot show them. Their prompts stay for per-category mode.</div>
 </div>
 
@@ -291,37 +291,34 @@ flowchart LR
 
 <div class="part c-purple">TECHNICAL · RESULTS</div>
 
-# Results so far
+# Results: single mode passes H4 and H7
 
-<div class="grid grid-cols-3 gap-3 mt-1">
-  <div class="panel green">
-    <div class="head small c-green">Labeller agreement (raw)</div>
-    <div class="bignum c-green">κ 0.76</div>
-    <p class="small">78/84 pairs, r1 vs <b>blind AI</b> r2. Excl. unsure 76/76 (κ 1.00); <code>tc</code> κ 1.00.</p>
-    <p class="src">Both labellers are AI-assisted: read as agreement on the guide, not expert validation.</p>
-  </div>
-  <div class="panel dim">
-    <div class="head small c-text2">Sprint 1 re-scored · 6 categories, gold</div>
-    <Bar label="F1" :value="37.5" color="var(--orange)" />
-    <Bar label="always-yes" :value="28.6" color="var(--muted)" />
-    <Bar label="Accuracy" :value="72.2" color="var(--orange)" />
-    <Bar label="always-no" :value="83.3" color="var(--muted)" />
-    <p class="small">Items 4/6 = pattern oracle 4/6. H1–H3, H6 pass; H4, H5 fail under every labeller.</p>
-  </div>
-  <div class="panel ph-panel">
-    <div class="head small c-red">Sprint 2 · single vs per-category</div>
-    <table class="compact ph-table"><tbody>
-      <tr><th></th><th>Single</th><th>Per-cat.</th></tr>
-      <tr><td>F1</td><td>TBD</td><td>TBD</td></tr>
-      <tr><td>Accuracy</td><td>TBD</td><td>TBD</td></tr>
-      <tr><td>$ / analysis</td><td>TBD</td><td>TBD</td></tr>
-      <tr><td>H7</td><td colspan="2">TBD</td></tr>
+<div class="grid grid-cols-5 gap-3 mt-1">
+  <div class="panel green col-span-3">
+    <div class="head small c-green">Sprint 2 · 14 items × 6 categories, gold labels</div>
+    <table class="compact res-table"><tbody>
+      <tr><th></th><th>Single</th><th>Per-cat.</th><th>Baseline</th></tr>
+      <tr><td>Pooled F1</td><td class="win">77.8%</td><td>37.8%</td><td>always-yes 21.7%</td></tr>
+      <tr><td>Accuracy</td><td class="win">95.1%</td><td>72.0%</td><td>always-no 87.8%</td></tr>
+      <tr><td>Items right</td><td class="win">13/14</td><td>10/14</td><td>oracle 9/14</td></tr>
+      <tr><td>Cost / analysis</td><td class="win">$0.014</td><td>$0.068</td><td>5× cheaper</td></tr>
+      <tr><td>p95 latency</td><td class="bad">11.1 s</td><td class="bad">11.8 s</td><td>H6 target 10 s</td></tr>
     </tbody></table>
-    <span class="ph">PLACEHOLDER · runs pending</span>
+    <p class="small mt-1"><b class="c-green">H7 passes.</b> Single: H1–H5 pass, H6 fails, the first configuration to pass H4. Per-category: H4 and H6 fail.</p>
+  </div>
+  <div class="col-span-2 flex flex-col gap-3">
+    <div class="panel dim">
+      <div class="head small c-text2">Labeller agreement (raw)</div>
+      <p class="small"><b class="c-green">κ 0.76</b>: 78/84 pairs, r1 vs <b>blind AI</b> r2. Excl. unsure 76/76; <code>tc</code> κ 1.00. No outcome changes under r1 or r2; H7 also passes under r3 on the 6 Sprint 1 items.</p>
+    </div>
+    <div class="panel dim">
+      <div class="head small c-text2">Sprint 1 re-scored · 6 categories</div>
+      <p class="small">F1 37.5% vs 28.6%, accuracy 72.2% vs always-no 83.3%: H4 and H5 failed.</p>
+    </div>
   </div>
 </div>
 
-<div class="key mt-3 small">Sprint 1 model comparison: DeepSeek Flash (F1 47.1%, $0.002) and Pro (50.0%, $0.006) beat Sonnet on F1, but no model beat always-no or the pattern oracle.</div>
+<div class="key mt-2 small"><b>Caveats</b>: each mode misses a different primary (single: observer as abstraction; per-category: no abstraction on adapter). Single mode misses every secondary yes. Labellers are AI-assisted. 390 calls, $3.69, 0 errors.</div>
 
 ---
 
@@ -342,7 +339,7 @@ flowchart LR
   <div class="panel red">
     <div class="head c-red"><tabler-mood-confuzed class="icon" /> Difficult</div>
     <ul class="small">
-      <li><b>Accuracy vs always-no</b>: most labels are "no", so a silent detector scores well</li>
+      <li><b>Accuracy vs always-no</b>: most labels are "no", so a silent detector scores well; per-category never beat it</li>
       <li><b>Tiny sample</b>: 14 synthetic items; budget of $11 for everything</li>
       <li><b>Labellers</b>: one human, then AI-assisted; a human blind labeller is still owed</li>
       <li><b>Invisible categories</b>: automation and compliance can't be seen in one class</li>
@@ -352,7 +349,7 @@ flowchart LR
 
 <div class="insight mt-3">
   <div class="cue c-orange"><tabler-bulb class="icon" /> Lesson</div>
-  <div class="small">Stability was the easy part (2.1% flips at temperature 0). <b>Validity</b>, telling credit from look-alikes, is the real problem.</div>
+  <div class="small">Stability was the easy part (≤ 2.8% flips). <b>Validity</b> was the hard part: per-category never beat always-no; asking one payoff question in one call did.</div>
 </div>
 
 ---
