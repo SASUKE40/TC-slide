@@ -8,6 +8,7 @@ info: |
 author: TechnicalCredit team
 layout: cover
 colorSchema: dark
+routerMode: hash
 mdc: true
 transition: slide-left
 lineNumbers: false
