@@ -3,7 +3,8 @@ import { useIsSlideActive, useSlideContext } from '@slidev/client'
 import { computed, ref, watch } from 'vue'
 import { deckLabel } from './deck'
 
-const { $page, $nav } = useSlideContext()
+const { $page, $nav, $slidev } = useSlideContext()
+const label = computed(() => ($slidev.configs as { deckLabel?: string }).deckLabel ?? deckLabel)
 const active = useIsSlideActive()
 const grown = ref(false)
 
@@ -27,7 +28,7 @@ const width = computed(() => {
     <div class="rail">
       <div class="fill" :style="{ width }" />
     </div>
-    <div class="meta">{{ deckLabel }} · {{ $page }} / {{ $nav.total }}</div>
+    <div class="meta">{{ label }} · {{ $page }} / {{ $nav.total }}</div>
   </div>
 </template>
 

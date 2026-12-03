@@ -26,6 +26,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build --base /TC-slide/
+      - run: pnpm exec slidev build final.md --base /TC-slide/final/ --out dist/final
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

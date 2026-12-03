@@ -1,8 +1,8 @@
 # TC-slide
 
-Sprint 1 presentation for the Technical Credit (TC) Detector, built with [Slidev](https://sli.dev) from the [slide-tpl](https://github.com/SASUKE40/slide-tpl) scaffold.
+Sprint 1 and final presentations for the Technical Credit (TC) Detector, built with [Slidev](https://sli.dev) from the [slide-tpl](https://github.com/SASUKE40/slide-tpl) scaffold.
 
-Live deck: https://sasuke40.github.io/TC-slide/
+Live decks: https://edward40.com/TC-slide/ (Sprint 1) and https://edward40.com/TC-slide/final/ (final)
 
 ## Run
 
@@ -11,13 +11,16 @@ pnpm install
 pnpm dev        # opens the deck at http://localhost:3030
 pnpm build      # static site in dist/
 pnpm export     # PDF (needs Playwright Chromium: pnpm exec playwright install chromium)
+pnpm exec slidev final.md                 # the final deck
+pnpm exec slidev export final.md          # its PDF
 ```
 
 `mise.toml` pins pnpm. Pushes to `main` build the deck and deploy it to GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Layout
 
-- `slides.md`: the deck
+- `slides.md`: the Sprint 1 deck
+- `final.md`: the final deck (footer label from its `deckLabel` headmatter; demo images in `public/images/final/` are placeholders)
 - `deck.ts`: footer label and the five parts shown on section dividers
 - `layouts/`: `cover` and `divider` layouts
 - `components/Bar.vue`: horizontal bar for metric comparisons
