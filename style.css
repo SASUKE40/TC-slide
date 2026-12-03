@@ -555,7 +555,7 @@ img.shot {
 .hypgrid td.p { color: var(--green); }
 .hypgrid td.f { color: var(--red); background: #2a0806; }
 
-/* Final deck: rubric-half kicker and placeholder markers */
+/* Final deck: rubric-half kicker */
 .part {
   font-size: 0.72rem;
   font-weight: 700;
@@ -572,33 +572,6 @@ img.shot {
   font-weight: 800;
   line-height: 1.1;
   margin: 0.3rem 0;
-}
-
-.ph-frame,
-.ph-panel {
-  position: relative;
-  outline: 2px dashed var(--red);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-.ph {
-  position: absolute;
-  top: -0.7rem;
-  right: 0.4rem;
-  background: var(--red);
-  color: #000;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  padding: 0.05rem 0.4rem;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-.slidev-layout table.ph-table td:not(:first-child) {
-  color: var(--red);
-  font-family: var(--mono);
 }
 
 .arch {

@@ -104,19 +104,17 @@ class: wide
 # Credit twin vs. its look-alike
 
 <div class="grid grid-cols-2 gap-4 mt-1 items-start">
-  <figure class="fig ph-frame">
-    <div class="small c-green mb-1"><tabler-check class="icon" /> Credit twin: flagged, one annotation</div>
-    <img src="/images/final/placeholder-credit-twin.png" class="shot" style="max-height: 300px" />
-    <span class="ph">PLACEHOLDER · final-demo-credit-twin</span>
+  <figure class="fig">
+    <div class="small c-green mb-1"><tabler-check class="icon" /> <code>strategy-credit</code>: flagged as configurability, with benefit, conditions, signals and a ranked alternative</div>
+    <img src="/images/final/demo-credit-preview.png" class="shot" style="max-height: 285px" />
   </figure>
-  <figure class="fig ph-frame">
-    <div class="small c-red mb-1"><tabler-x class="icon" /> Look-alike: same shape, no payoff, not flagged</div>
-    <img src="/images/final/placeholder-look-alike.png" class="shot" style="max-height: 300px" />
-    <span class="ph">PLACEHOLDER · final-demo-look-alike</span>
+  <figure class="fig">
+    <div class="small c-red mb-1"><tabler-x class="icon" /> <code>strategy-no-credit</code>: same <code>RateRule</code> shape, one hard-wired rule, "no TC detected"</div>
+    <img src="/images/final/demo-look-alike-no-tc.png" class="shot" style="max-height: 285px" />
   </figure>
 </div>
 
-<div class="key mt-3 small"><b>Script:</b> open a credit twin from <code>study/items/</code>, run <b>Analyse for TC</b>, read the payoff in <code>benefit</code>. Then run the look-alike: single mode answers "structure present, credit unrealised".</div>
+<div class="key mt-2 small">The twins open side by side. <b>Analyse for TC</b> on each: the credit twin's rule is chosen from configuration, so the payoff is reachable; the look-alike only has the structure, so single mode says no.</div>
 
 ---
 class: wide
@@ -126,31 +124,26 @@ class: wide
 
 # Accept, ADR, and the evaluation harness
 
-<div class="grid grid-cols-3 gap-3 mt-1 items-start">
-  <figure class="fig ph-frame">
-    <div class="small c-text2 mb-1">① Accept: compiles with <code>javac</code></div>
-    <img src="/images/final/placeholder-accept-javac.png" class="shot" />
-    <span class="ph">PLACEHOLDER · final-demo-accept</span>
+<div class="grid gap-3 mt-1 items-start" style="grid-template-columns: 1fr 1fr 1.3fr">
+  <figure class="fig">
+    <div class="small c-text2 mb-1">① Accept: the annotation is real code, with a <b>Create ADR</b> lens</div>
+    <img src="/images/final/demo-accepted.png" class="shot" />
   </figure>
-  <figure class="fig ph-frame">
-    <div class="small c-text2 mb-1">② ADR link / Create ADR</div>
-    <img src="/images/final/placeholder-adr-link.png" class="shot" />
-    <span class="ph">PLACEHOLDER · final-demo-create-adr</span>
+  <figure class="fig">
+    <div class="small c-text2 mb-1">② Create ADR: MADR with the TC fields, linked back</div>
+    <img src="/images/final/demo-adr-created.png" class="shot" style="max-height: 175px" />
+    <div class="small c-text2 mt-1 mb-1">Re-analysis matches the ADR:</div>
+    <img src="/images/final/demo-adr-matched.png" class="shot" />
   </figure>
-  <div>
-    <div class="small c-text2 mb-1">③ Pilot report, offline</div>
-
-```bash
-npm run pilot -- report \
-  study/runs/<run> --labels r2
-npm run pilot -- agreement r2
-npm run pilot -- h7 <single> <pooled>
-```
-
-  </div>
+  <figure class="fig">
+    <div class="small c-text2 mb-1">③ <code>npm run pilot -- report</code> (Sprint 1 re-score)</div>
+    <img src="/images/final/demo-pilot-report.png" class="shot" />
+    <div class="small c-text2 mt-2 mb-1"><code>npm run pilot -- agreement r2</code> (gold vs r2)</div>
+    <img src="/images/final/demo-pilot-agreement.png" class="shot" />
+  </figure>
 </div>
 
-<p class="src">Backup video: final-demo recording (PLACEHOLDER, pending). Screens above are Sprint 1 captures standing in for the final demo.</p>
+<p class="src">Backup video (2:59): <a href="https://edward40.com/TC-slide/final/video/final-demo.mp4">edward40.com/TC-slide/final/video/final-demo.mp4</a></p>
 
 ---
 
