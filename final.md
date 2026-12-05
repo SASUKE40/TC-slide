@@ -261,10 +261,10 @@ flowchart LR
   <div class="panel green">
     <div class="head c-green"><tabler-test-pipe class="icon" /> Software tests</div>
     <ul class="small">
-      <li><code>tsc:check</code>, <code>lint:check</code>, <code>format:check</code> on every change</li>
-      <li>20 offline Jest suites: parser, annotations, ADR planning, detector modes, metrics, κ, pooling, OPRO split</li>
+      <li><code>tsc:check</code>, <code>lint:check</code>, <code>format:check</code> on pull requests</li>
+      <li>PR #3 passed all <b>229 tests in 18 offline Jest suites</b>, covering the Java parser, annotations and study metrics</li>
       <li>VS Code regression retest: 17/17 + 6/6 checks, from 10 pass / 7 fail</li>
-      <li>Billed live tests run once, before the demo</li>
+      <li>2 additional live suites call the paid Claude API and run separately</li>
     </ul>
   </div>
   <div class="panel blue">
