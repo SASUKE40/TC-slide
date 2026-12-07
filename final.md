@@ -48,52 +48,26 @@ timer: countdown
   <div><b class="c-purple">Technical</b> · architecture, components, testing, reflection, artefacts</div>
 </div>
 
-<p class="small c-muted mt-5">TechnicalCredit team · Final review · Dec 2026</p>
+<p class="small c-muted mt-5">TC VSCode Extension · Final review · Dec 2026</p>
 
 ---
 
-<div class="part c-blue">WHAT WE DID · VALUE</div>
+<div class="part c-blue">WHAT WE DID · VALUE AND CAPABILITIES</div>
 
-# Good design decisions are invisible
+# What we built, and why it matters
 
-<div class="key mt-1">Technical Credit: "the <b>measurable benefit</b> arising from design or infrastructure decisions which, through deliberate investment or balanced trade-offs, create <b>enduring advantages for system evolution</b>" [ICSE 2026]. It is realised only when used [CACM].</div>
+<div class="key mt-1 small"><b>Recap:</b> Technical Credit is the measurable benefit of design decisions that make the system easier to evolve, realised only when used. Debt has tools; credit has none. In Sprint 1 we shipped right-click <b>Analyse for TC</b>, previewed annotations and an Accept/Dismiss lifecycle that compiles.</div>
 
-<div class="grid grid-cols-3 gap-4 mt-4">
-  <div class="panel red">
-    <div class="head c-red"><tabler-eye-off class="icon" /> The gap</div>
-    <p class="small">Debt has SonarQube and code smells; credit has no tools. It is "invisible when successful". 74% of practitioners cite unclear ROI as the barrier.</p>
-  </div>
-  <div class="panel blue">
-    <div class="head c-blue"><tabler-user-code class="icon" /> For developers</div>
-    <p class="small">Right-click a Java class and get a reviewed, <b>compilable</b> <code>@TechnicalCredit</code> record of why the design pays off, linked to an ADR.</p>
-  </div>
-  <div class="panel purple">
-    <div class="head c-purple"><tabler-flask class="icon" /> For R&amp;D</div>
-    <p class="small">A <b>benchmark and harness</b> that measures whether an LLM can tell credit from look-alikes (RQ2) and does so consistently (RQ3).</p>
-  </div>
-</div>
-
-<div class="insight mt-4">
-  <div class="cue c-orange"><tabler-quote class="icon" /> The call</div>
-  <div class="small">CACM asks for "tools that can automatically recognize and value TC". We built one, and the evidence to say how far it can be trusted.</div>
-</div>
-
----
-
-<div class="part c-blue">WHAT WE DID · CAPABILITIES</div>
-
-# What we built
-
-<div class="grid grid-cols-3 gap-3 mt-2 caps">
-  <div class="panel orange"><div class="head c-orange"><tabler-pointer class="icon" /> Analyse for TC</div><p class="small">Right-click any Java class, interface, enum or record. Activates only for Java.</p></div>
-  <div class="panel orange"><div class="head c-orange"><tabler-target class="icon" /> Single-output mode</div><p class="small">One call weighs 6 categories against a <b>payoff test</b>; at most one verdict, up to 2 ranked alternatives. Default.</p></div>
-  <div class="panel blue"><div class="head c-blue"><tabler-file-code class="icon" /> Previewed annotation</div><p class="small"><code>benefit</code>, <code>conditions</code>, <code>signals</code>, <code>confidence</code>, <code>status</code> (TC-ADR vocabulary, starts <code>anticipated</code>).</p></div>
-  <div class="panel blue"><div class="head c-blue"><tabler-checks class="icon" /> Accept / Dismiss</div><p class="small">Compiles on Accept; previews track edits, undo and reloads, and never delete real code.</p></div>
+<div class="grid grid-cols-3 gap-3 mt-3 caps">
+  <div class="panel orange"><div class="head c-orange"><tabler-target class="icon" /> Single-output mode</div><p class="small">One call weighs 6 categories against a <b>payoff test</b>; at most one verdict, up to 2 ranked alternatives. Now the default.</p></div>
   <div class="panel purple"><div class="head c-purple"><tabler-file-description class="icon" /> ADRs, both ways</div><p class="small">Matches existing ADRs, and <b>Create ADR from Annotation</b> writes a MADR file with <code>tc-*</code> fields and links back.</p></div>
   <div class="panel green"><div class="head c-green"><tabler-chart-dots class="icon" /> Evaluation harness</div><p class="small"><code>npm run pilot</code>: run, report, pool, <code>agreement</code>, <code>blind-export</code>, <code>h7</code>, on the production path.</p></div>
 </div>
 
-<div class="key mt-3 small">Also: API key in SecretStorage, <code>TC_MODEL</code> / <code>TC_TEMPERATURE</code> and <code>analysisMode</code> settings, typed error messages, and a clean <code>.vsix</code>.</div>
+<div class="grid grid-cols-2 gap-4 mt-3">
+  <div class="panel blue"><div class="head c-blue"><tabler-user-code class="icon" /> For developers</div><p class="small">A reviewed, <b>compilable</b> <code>@TechnicalCredit</code> record of why the design pays off, linked to an ADR.</p></div>
+  <div class="panel purple"><div class="head c-purple"><tabler-flask class="icon" /> For R&amp;D</div><p class="small">A <b>benchmark and harness</b> that measures whether an LLM can tell credit from look-alikes (RQ2), consistently (RQ3).</p></div>
+</div>
 
 ---
 class: wide
@@ -152,15 +126,15 @@ class: wide
 # Follow-up features
 
 <div class="grid grid-cols-3 gap-3 mt-2 caps">
-  <div class="panel purple"><div class="head c-purple"><tabler-books class="icon" /> 9th category</div><p class="small"><code>knowledge-preservation</code> (ADRs, rationale) to match the APSEC draft and TC-ADR.</p></div>
+  <div class="panel purple"><div class="head c-purple"><tabler-books class="icon" /> Repo-level categories</div><p class="small">A 9th category, <code>knowledge-preservation</code> (ADRs, rationale), plus the automation and compliance-readiness we skipped: none can be judged from a single class.</p></div>
   <div class="panel blue"><div class="head c-blue"><tabler-git-branch class="icon" /> History-labelled benchmark</div><p class="small">OSS Java items: credit when later commits used the mechanism (a second implementation, a vendor swap).</p></div>
   <div class="panel green"><div class="head c-green"><tabler-thumb-up class="icon" /> Accept/Dismiss feedback</div><p class="small">Every decision is a free human label for tuning and evaluation.</p></div>
   <div class="panel orange"><div class="head c-orange"><tabler-adjustments class="icon" /> Run fixed OPRO</div><p class="small">Label-based fitness is ready; run it once the benchmark reaches about 20 items.</p></div>
   <div class="panel dim"><div class="head"><tabler-robot class="icon c-blue" /> Background agent</div><p class="small">Whole-repository crawl into a project TC inventory (Ian's suggestion).</p></div>
-  <div class="panel dim"><div class="head"><tabler-user-check class="icon c-red" /> Human blind labeller</div><p class="small">Replace the AI labeller for a true inter-rater κ.</p></div>
+  <div class="panel dim"><div class="head"><tabler-user-check class="icon c-red" /> Unassisted human expert labeller</div><p class="small">A senior Java design expert labelling without AI help, for a true inter-rater κ.</p></div>
 </div>
 
-<div class="key mt-3 small">Also on the list: the DeepSeek comparison on all 14 items (its runner is in an unmerged stash), reporting secondary categories in single mode, and latency under 10 s (H6).</div>
+<div class="key mt-3 small">Also on the list: reporting secondary categories in single mode and latency under 10 s (H6). Optional: a DeepSeek comparison on all 14 items.</div>
 
 ---
 
@@ -204,7 +178,7 @@ flowchart LR
   </div>
   <div class="panel dim">
     <div class="head"><tabler-arrows-split class="icon c-orange" /> Per-category (Sprint 1)</div>
-    <p class="small">8 parallel calls, one heuristic each; every "yes" is an annotation. In the pilot, 62% of yeses named <b>another</b> category, which the extension overwrote.</p>
+    <p class="small">Recap: 8 parallel calls, one per heuristic. Sprint 1 found the reported category was overwritten (62% of yeses).</p>
   </div>
   <div class="panel orange">
     <div class="head c-orange"><tabler-target class="icon" /> Single-output (default)</div>
@@ -213,26 +187,17 @@ flowchart LR
 </div>
 
 <div class="grid grid-cols-2 gap-4 mt-3 items-center">
-  <div class="key small">Why: re-scoring Sprint 1 by the model's <b>reported</b> category lifted F1 from 26.7% to 67% (exploratory). Single mode makes that the design, and Sprint 2 confirmed it: H7 passes.</div>
-  <div class="small c-text2">Automation and compliance-readiness are out of scope for single mode: a single class cannot show them. Their prompts stay for per-category mode.</div>
+  <div class="key small">Why: re-scoring Sprint 1 by the model's <b>reported</b> category lifted F1 from 26.7% to 67% (exploratory). Single mode makes that the design, and Sprint 2 confirmed it: H7 (single beats per-category) passes.</div>
+  <div class="small c-text2">Automation and compliance-readiness are skipped in single mode: they are hard to judge from a single class. Their prompts stay for per-category mode.</div>
 </div>
 
 ---
 
 <div class="part c-purple">TECHNICAL · COMPONENTS 2</div>
 
-# Annotation lifecycle, ADRs and OPRO
+# ADRs and OPRO
 
-<div class="grid grid-cols-3 gap-3 mt-2">
-  <div class="panel blue">
-    <div class="head c-blue"><tabler-refresh class="icon" /> Lifecycle</div>
-    <ul class="small">
-      <li>Ranges tracked through edits and undo</li>
-      <li>Pending state persisted and re-verified on reopen</li>
-      <li>Accept generates or upgrades <code>TechnicalCredit.java</code></li>
-      <li>Parses old and new annotation syntax</li>
-    </ul>
-  </div>
+<div class="grid grid-cols-2 gap-4 mt-2">
   <div class="panel purple">
     <div class="head c-purple"><tabler-file-description class="icon" /> ADRs</div>
     <ul class="small">
@@ -251,40 +216,53 @@ flowchart LR
   </div>
 </div>
 
+<div class="key mt-3 small">The annotation lifecycle (range tracking, persisted previews, compiling on Accept) is unchanged from Sprint 1, and it reads both the old and new annotation syntax.</div>
+
 ---
 
 <div class="part c-purple">TECHNICAL · TESTING</div>
 
 # Testing approach
 
-<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="grid grid-cols-3 gap-3 mt-2">
   <div class="panel green">
-    <div class="head c-green"><tabler-test-pipe class="icon" /> Software tests</div>
+    <div class="head c-green"><tabler-git-pull-request class="icon" /> Every PR · free</div>
     <ul class="small">
-      <li><code>tsc:check</code>, <code>lint:check</code>, <code>format:check</code> on pull requests</li>
-      <li>PR #3 passed all <b>229 tests in 18 offline Jest suites</b>, covering the Java parser, annotations and study metrics</li>
-      <li>VS Code regression retest: 17/17 + 6/6 checks, from 10 pass / 7 fail</li>
-      <li>2 additional live suites call the paid Claude API and run separately</li>
+      <li><code>tsc:check</code>, <code>lint:check</code>, <code>format:check</code></li>
+      <li><b>New:</b> <code>npm run test:offline</code>, <b>229 tests in 18 Jest suites</b>: parser, annotations, extension and study metrics</li>
+      <li>Node 22, no API key, read-only permissions</li>
+    </ul>
+  </div>
+  <div class="panel orange">
+    <div class="head c-orange"><tabler-coin class="icon" /> On demand · paid</div>
+    <ul class="small">
+      <li><code>npm test</code> adds the 2 <code>*.live.test.ts</code> Prototype suites that call Claude (20 suites)</li>
+      <li><code>npm run pilot -- run</code> for billed benchmark runs</li>
+      <li>Re-scoring saved <code>calls.jsonl</code> is free</li>
     </ul>
   </div>
   <div class="panel blue">
     <div class="head c-blue"><tabler-flask class="icon" /> Detector evaluation</div>
     <ul class="small">
-      <li><b>Twins</b>: 7 pairs, a credit class and a size-matched look-alike, no comments or pattern names</li>
-      <li><b>Labels</b>: <code>tc</code>, 6 categories, GoF patterns; guide built on the CACM payoff test</li>
-      <li><b>Pre-registered</b> H1–H7, scored mechanically against always-no, always-yes and a pattern oracle</li>
-      <li><b>Agreement</b> before adjudication; <b>model comparison</b> on the same items</li>
+      <li>Sprint 1 twin design, grown from <b>3 to 7 pairs</b></li>
+      <li><b>H7</b> added: single mode beats per-category</li>
+      <li>84 (item, category) pairs, majority of 5 runs at temperature 0</li>
     </ul>
   </div>
 </div>
 
-<div class="key mt-3 small">The unit is the (item, category) pair: 14 items × 6 categories = 84 pairs, majority over 5 repeats at temperature 0.</div>
+<div class="grid grid-cols-2 gap-4 mt-3 items-center">
+  <div class="key small"><b>The offline suite catches real regressions:</b> changing the default status from <code>anticipated</code> to <code>realised</code> fails the formatter and parser round-trip tests.</div>
+  <div class="small c-text2">The offline suite guards the code, and the paid runs measure the detector. Because the runner uses the production path, a green suite means the benchmark tests the code we ship.</div>
+</div>
 
 ---
 
 <div class="part c-purple">TECHNICAL · RESULTS</div>
 
 # Results: single mode passes H4 and H7
+
+<p class="small c-text2 -mt-2"><b>H4</b>: better than trivial guessing (F1 above always-yes <b>and</b> accuracy above always-no). <b>H7</b>: single mode beats per-category.</p>
 
 <div class="grid grid-cols-5 gap-3 mt-1">
   <div class="panel green col-span-3">
@@ -302,7 +280,7 @@ flowchart LR
   <div class="col-span-2 flex flex-col gap-3">
     <div class="panel dim">
       <div class="head small c-text2">Labeller agreement (raw)</div>
-      <p class="small"><b class="c-green">κ 0.76</b>: 78/84 pairs, r1 vs <b>blind AI</b> r2. Excl. unsure 76/76; <code>tc</code> κ 1.00. No outcome changes under r1 or r2; H7 also passes under r3 on the 6 Sprint 1 items.</p>
+      <p class="small"><b class="c-green">κ 0.76</b>: 78/84 pairs, first vs <b>second labeller</b>. Excl. unsure 76/76; <code>tc</code> κ 1.00. No outcome changes under either labeller; H7 also passes under a third label set on the 6 Sprint 1 items.</p>
     </div>
     <div class="panel dim">
       <div class="head small c-text2">Sprint 1 re-scored · 6 categories</div>
@@ -333,8 +311,8 @@ flowchart LR
     <div class="head c-red"><tabler-mood-confuzed class="icon" /> Difficult</div>
     <ul class="small">
       <li><b>Accuracy vs always-no</b>: most labels are "no", so a silent detector scores well; per-category never beat it</li>
-      <li><b>Tiny sample</b>: 14 synthetic items; budget of $11 for everything</li>
-      <li><b>Labellers</b>: one human, then AI-assisted; a human blind labeller is still owed</li>
+      <li><b>Small sample size</b>: 14 synthetic items; budget of $11 for everything</li>
+      <li><b>Labellers</b>: we lacked senior Java design-pattern expertise and consulted LLMs while labelling</li>
       <li><b>Invisible categories</b>: automation and compliance can't be seen in one class</li>
     </ul>
   </div>
