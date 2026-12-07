@@ -4,6 +4,8 @@ Sprint 1 and final presentations for the Technical Credit (TC) Detector, built w
 
 Live decks: https://edward40.com/TC-slide/ (Sprint 1) and https://edward40.com/TC-slide/final/ (final)
 
+Final deck PDF: https://edward40.com/TC-slide/final/final-presentation.pdf · Speaker script: [`notes/final-presentation-script.md`](notes/final-presentation-script.md)
+
 ## Run
 
 ```bash
@@ -22,6 +24,7 @@ pnpm exec slidev export final.md          # its PDF
 - `slides.md`: the Sprint 1 deck
 - `final.md`: the final deck (footer label from its `deckLabel` headmatter; demo crops in `public/images/final/`, backup video in `public/video/`)
 - [`notes/final-presentation-script.md`](notes/final-presentation-script.md): speaker script for the final deck (not built into either deck)
+- `pdf/final-presentation.pdf`: PDF export of the final deck; the Pages workflow copies it into `dist/final/` only
 - `deck.ts`: footer label and the five parts shown on section dividers
 - `layouts/`: `cover` and `divider` layouts
 - `components/Bar.vue`: horizontal bar for metric comparisons
