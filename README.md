@@ -21,6 +21,7 @@ pnpm exec slidev export final.md          # its PDF
 
 - `slides.md`: the Sprint 1 deck
 - `final.md`: the final deck (footer label from its `deckLabel` headmatter; demo crops in `public/images/final/`, backup video in `public/video/`)
+- [`notes/final-presentation-script.md`](notes/final-presentation-script.md): speaker script for the final deck (not built into either deck)
 - `deck.ts`: footer label and the five parts shown on section dividers
 - `layouts/`: `cover` and `divider` layouts
 - `components/Bar.vue`: horizontal bar for metric comparisons
