@@ -43,6 +43,10 @@ timer: countdown
 
 <p class="small c-muted mt-8">TechnicalCredit team · Sprint 1 review · 17 Nov 2026</p>
 
+<!--
+Hi everyone, we're the team working on the Technical Credit VS Code extension. For Sprint 1 we ran some small controlled experiments to answer one question: can an LLM tell a design that actually pays off apart from code that only looks like a design pattern? The three numbers here are the short version, and I'll come back to each of them.
+-->
+
 ---
 layout: divider
 part: 1
@@ -52,6 +56,10 @@ minutes: 2 min
 # Project goal
 
 What Technical Credit is, and what the detector does
+
+<!--
+Let's start with what technical credit is and where our tool fits.
+-->
 
 ---
 
@@ -69,6 +77,12 @@ What Technical Credit is, and what the detector does
 </div>
 
 <div class="key mt-5"><b>Credit pays off only when used</b> [2]: wrapping an email vendor is credit if the vendor ever changes; if it never does, it was over-engineering (YAGNI). Credit is debt's <b>complement</b>, not its opposite: one design can be both [3].</div>
+
+<!--
+So a quick recap. Technical debt is the one most of us know: the future cost of shortcuts, usually spotted through code smells. Technical credit is the other side. It's the measurable benefit of design decisions that make future change cheaper, and we spot it through design dividends.
+
+The catch is that credit only counts when it gets used. If you wrap your email vendor behind an interface and later switch vendors, that wrapper paid off. If you never switch, it was just over-engineering, or YAGNI, short for "You Aren't Gonna Need It." And credit isn't simply the opposite of debt; one design can carry both.
+-->
 
 ---
 
@@ -100,6 +114,14 @@ The research agenda &#91;4&#93; calls for <b>detecting</b> TC in existing code. 
 
 <div class="key mt-4"><b>Sprint 1 goal:</b> make the extension safe to use, then <b>measure</b> how accurate, stable, fast and cheap it is, and whether it detects credit that <i>pays off</i> or only pattern shape. No prompt changes this sprint.</div>
 
+<!--
+The research agenda from Gorton and colleagues calls for detecting credit in existing code, which is what our extension aims to do. You right-click a Java class and it proposes an @TechnicalCredit annotation with three parts: the benefit, meaning what future change gets cheaper; the conditions under which that holds; and the signals in the code that back it up. It checks 8 categories today, one prompt each.
+
+Briefly, there's also a related project, the TC-ADR Manager, which records credit in Architecture Decision Records. For now we can only link to an existing ADR.
+
+Our Sprint 1 goal was to make the tool safe to use, fixing bugs and adding quality-of-life improvements, and then measure how good it actually is, without changing any prompts.
+-->
+
 ---
 
 # How a class is judged
@@ -126,6 +148,12 @@ flowchart LR
   <div class="panel dim"><div class="head"><tabler-file-code class="icon c-green" /> Output</div><p class="small">Accepted annotations generate a <code>TechnicalCredit.java</code> annotation type</p></div>
 </div>
 
+<!--
+Here's how it works today. You put your cursor in a Java class and choose "Analyse for TC". We parse the file locally with tree-sitter and send only that class, its imports and some size metrics. Then we send 8 Claude calls in parallel, one per category, so you only wait as long as the slowest one. Each call answers yes or no, plus the benefit, conditions and signals when it's a yes, and every yes shows up as a preview above the class. Nothing is written to your file until you accept it.
+
+The model is Claude Sonnet 4.6 at temperature 0, a matching ADR under docs gets cited read-only, and accepting generates the TechnicalCredit.java annotation type.
+-->
+
 ---
 layout: divider
 part: 2
@@ -135,6 +163,10 @@ minutes: 5 min
 # What we built
 
 Build and Claude config, then a safe annotation lifecycle
+
+<!--
+Next, what we actually built this sprint.
+-->
 
 ---
 
@@ -164,6 +196,12 @@ Build and Claude config, then a safe annotation lifecycle
 
 <div class="key mt-4">The runner logs requested and returned model, temperature, tokens and latency for every call, so cost is <b>measured</b>, not estimated.</div>
 
+<!--
+Here are some of the fixes and improvements we made to the existing tool. The API key used to live in a shell variable; now there are Set API Key and Clear API Key commands with a masked prompt, and the key is stored in VS Code's SecretStorage. The model and temperature are now settings, with environment variables as overrides. When something goes wrong, you get one of nine typed errors, like a missing key, a timeout or a rate limit, each with a message written for a person instead of raw SDK text. And npm run vsix builds an installable package that ships only the 9 runtime files.
+
+Finally, every call logs the model, tokens and latency, so the cost numbers you'll see later are measured, not estimated.
+-->
+
 ---
 
 # Annotation lifecycle: 7 fixes
@@ -184,6 +222,12 @@ Build and Claude config, then a safe annotation lifecycle
 
 <p class="src">Source: vscode-feature-test-report.md, original run on 9e95f85, retest on cf6cf0c</p>
 
+<!--
+Our baseline manual test failed 7 of 17 checks, and all 7 are now fixed. The two worst ones: dismissing a preview after you'd edited the file deleted the wrong lines, and a new analysis could delete real code. Now previews track your edits, and a stale one is dropped instead of deleted blindly. The second was that accepted annotations broke the build, which I'll show next.
+
+The rest quickly: re-analysis no longer duplicates annotations you've already accepted, undo removes the text, CodeLenses and highlights together, enums and records are supported, pending previews survive a reload, and the extension only activates on Java files instead of in every workspace.
+-->
+
 ---
 class: wide
 ---
@@ -203,6 +247,10 @@ class: wide
     <div class="key mt-5 small">Accepted annotations in 3 files, plus the generated <code>TechnicalCredit.java</code>, compile with <code>javac -Xlint:all</code>.</div>
   </div>
 </div>
+
+<!--
+Here's the build fix. Before, an accepted annotation was written like a JavaScript object, key colon value in single quotes, which isn't valid Java, so the class stopped compiling. Now it uses proper Java annotation syntax, and accepted annotations in three files, plus the generated TechnicalCredit.java, compile with javac with all warnings turned on.
+-->
 
 ---
 
@@ -230,6 +278,12 @@ class: wide
   </div>
 </div>
 
+<!--
+We then reran the whole manual test on a clean VS Code profile, installed from the .vsix. All 17 original checks pass, plus 6 new checks for behaviour the original run didn't cover, such as records, ADR linking and the no-key message.
+
+The retest itself turned up 3 new bugs. The serious one was that pending previews silently became "accepted" after a window reload, so you could end up with annotations in your file that you never approved. The medium one was that the .vsix was shipping our pilot study data, and the small one was that "No TC detected" didn't name the enum or record. All three are fixed. And before every push we run type-check, lint, format check and 70 offline Jest tests.
+-->
+
 ---
 class: wide
 ---
@@ -253,6 +307,10 @@ class: wide
   </div>
 </div>
 
+<!--
+This is what a user actually sees. On Shapes.java there are two previews above the Shape interface because two categories said yes, abstraction and modularity, and each one gets its own annotation with its own Accept and Dismiss. Top right is ADR linking: there's an ADR in the docs folder, so the annotation cites ADR-0001. Bottom right is what happens without an API key: instead of an error dump, you get a message with a button that takes you straight to Set API Key.
+-->
+
 ---
 
 # In VS Code: records and real-world code
@@ -268,6 +326,10 @@ class: wide
   </figure>
 </div>
 
+<!--
+On the left is a Java record, a Money type, getting three previews; before this sprint, records were rejected outright. On the right is real code: the Weather class from the Observer example in iluwatar's java-design-patterns, a popular open-source GitHub repo of design pattern examples in Java. The tool finds modularity and abstraction credit there. This screenshot is from before the syntax fix, which is why it still shows the old colon format.
+-->
+
 ---
 layout: divider
 part: 3
@@ -277,6 +339,10 @@ minutes: 4 min
 # Pilot study design
 
 Twin items, three label dimensions, a runner and pre-registered hypotheses
+
+<!--
+Now the key question: are the verdicts actually right?
+-->
 
 ---
 
@@ -302,6 +368,16 @@ Twin items, three label dimensions, a runner and pre-registered hypotheses
   </div>
 </div>
 
+<!--
+Four terms first. Twin items: we write the same design pattern twice, once where it pays off and once as a look-alike of similar size and shape where it doesn't. If the tool only spots patterns, it fires on both.
+
+Labels are the correct answers, written down before any run, at three levels: is the whole class credit, yes, no or unsure for each category, and which design patterns it uses.
+
+The runner is a script that sends every item through the same code path as the extension, five times each, and logs every answer with its tokens and latency.
+
+And pre-registered means our pass and fail bars were committed to git before the first paid run, so we couldn't move the goalposts after seeing the results.
+-->
+
 ---
 
 # Twin items: credit vs. look-alike
@@ -323,6 +399,12 @@ Each GoF pattern written twice: once where it **pays off**, once where it only *
   <div class="panel dim"><div class="head small"><tabler-ruler class="icon c-orange" /> Size-matched</div><p class="small">Twins within 30% line count, checked by a unit test</p></div>
   <div class="panel dim"><div class="head small"><tabler-shape class="icon c-orange" /> Same structure</div><p class="small">2 of 3 look-alikes keep interface + implementation</p></div>
 </div>
+
+<!--
+We built three pairs. For Strategy, the credit twin picks a pricing rule from a config property, so you can swap behaviour without touching the code; the look-alike has the same interface but builds one rule inline, so there's nothing to swap. For Adapter, the credit twin hides an email vendor behind our own Notifier interface, while the look-alike just forwards vendor calls one-for-one. For Observer, the credit twin lets listeners subscribe and unsubscribe at runtime, and the look-alike hard-wires a single listener.
+
+To avoid giveaways there are no comments, a neutral package name, no "Strategy" or "Adapter" in the names, and each pair is within 30% in line count, which a unit test checks.
+-->
 
 ---
 
@@ -354,6 +436,14 @@ Each GoF pattern written twice: once where it **pays off**, once where it only *
   <div class="small">Always-yes / always-no, and a <b>pattern-presence oracle</b>: a perfect "is there a GoF pattern here?" check. Beating it means the detector sees <i>credit</i>, not just patterns.</div>
 </div>
 
+<!--
+So the run is 6 items, times 5 repeats, times 8 categories: 240 calls. We score each class-and-category pair, 48 in total, using the majority vote over the 5 repeats.
+
+We compare against three yardsticks. Always-no is a fake detector that says no to everything. Most of our labels are no, so it gets 89% accuracy while finding nothing. Always-yes says yes to everything: it finds all the real credit but is mostly false alarms, so its F1 is only 19.6%. The pattern oracle is a perfect "is there a design pattern here?" check. It gets 4 of 6 classes right, because the two look-alikes that keep the pattern's shape fool it.
+
+That's the bar that matters. If we beat the oracle, the tool is seeing credit, not just shapes.
+-->
+
 ---
 
 # Pre-registered hypotheses
@@ -373,6 +463,10 @@ Committed before the first billed run; thresholds evaluated mechanically.
 
 </div>
 
+<!--
+So, six hypotheses. H1, it's stable: fewer than 5% of pairs flip between repeats. H2, on the credit twins, the intended category fires at least 2 out of 3 times. H3, it tells at least 2 of the 3 twin pairs apart. H4, it beats trivial guessing: a better F1 than always-yes and better accuracy than always-no. H5, it beats the pattern oracle. And H6, it's fast enough: the 95th-percentile analysis takes under 10 seconds.
+-->
+
 ---
 layout: divider
 part: 4
@@ -382,6 +476,10 @@ minutes: 6 min
 # Results
 
 `claude-sonnet-4-6`, temperature 0, commit `5fedccc`, 240 calls, 0 errors · then the same pilot on two DeepSeek models
+
+<!--
+These are the Sonnet 4.6 results, at temperature 0: 240 calls and zero errors. After that, the same pilot on two DeepSeek models.
+-->
 
 ---
 
@@ -415,6 +513,12 @@ minutes: 6 min
 
 <p class="src"><b>Pooled pair-level:</b> one score over all 48 (class, category) pairs, each a majority vote over 5 repeats.</p>
 
+<!--
+Stability first. The flip rate is the share of pairs where the five repeats disagree, and it's 2.1%, one pair out of 48, well under our 5% target. Speed is fine, but only just: the median analysis takes 7.6 seconds and the 95th percentile 9.1, against a 10-second target. Each analysis costs about five and a half cents, $1.66 for the whole run.
+
+Accuracy is the weak spot. F1 balances precision, whether its yeses are right, and recall, whether it finds the credit that's there. At 26.7% it beats always-yes. But its accuracy is 76%, below always-no's 89%. That's because 41 of the 46 scored answers are no, so answering no every time already scores 89%, and the detector's false alarms pull it down.
+-->
+
 ---
 
 # Hypotheses: 4 pass, 2 fail
@@ -434,6 +538,10 @@ minutes: 6 min
 </div>
 
 <p class="src">Replication run (same code): same scores, except 0% flips and p95 10.1 s, which fails H6 by 0.1 s.</p>
+
+<!--
+So four hypotheses pass and two fail. Consistency, which is RQ3 in the APSEC draft, is basically answered: at temperature 0 it gives the same answer almost every time, and in our replication run it didn't flip at all. Accuracy, RQ2, is where it falls short. H4 and H5 are the "does it actually understand credit?" tests, and both fail: it loses to always-no on accuracy and only ties the pattern oracle. Latency is borderline as well; the replication's p95 was 10.1 seconds, missing H6 by a tenth of a second. So stability isn't the problem; validity is.
+-->
 
 ---
 
@@ -459,6 +567,14 @@ minutes: 6 min
 <div class="key mt-5"><b>The CACM payoff test:</b> "a design decision yields technical credit upon its utilization" [2]. A one-implementation strategy has the structure but no payoff, and nothing in the prompts asks whether the variation point is used. This is the YAGNI case, and why H5 fails.</div>
 
 <p class="src">Exploratory: credit twins draw more firing categories than look-alikes (2.5 vs 1.0 per analysis); a count threshold might separate them.</p>
+
+<!--
+So why does it fail? First, the look-alikes. The one-implementation strategy and the hard-wired observer are flagged as credit on every single repeat, which are the same two mistakes the pattern oracle makes. It sees the structure, not the payoff.
+
+Second, OPRO, which stands for Optimization by PROmpting. It's a technique from Google DeepMind where an LLM rewrites a prompt over several rounds and keeps whichever version scores best. In our repo, npm run opro tuned two prompts, abstraction and observability, on just 11 hand-written examples, and its score weights consistency above accuracy. On Sonnet, both prompts fired in 0 of 30 calls, and that makes sense, because always saying no is perfectly consistent.
+
+Third, api-stability, which was never tuned, fires on 5 of 6 classes, all false alarms; it's a loose bullet list with no decision rule. And underneath all of this, no prompt asks "is this flexibility actually used?", which is exactly the payoff test from the CACM article.
+-->
 
 ---
 
@@ -490,6 +606,14 @@ When a call fires, the model often names a **different** category. `analyseForTC
     <div class="badge c-orange mt-3">exploratory · chosen after seeing the data</div>
   </div>
 </div>
+
+<!--
+This one surprised us. Each call asks about one category, but when it says yes, the model often names a different category in its answer. The api-stability prompt fired 48 times, and 38 of those answers said the credit was really abstraction. Our code then overwrites whatever the model said with the category we asked about.
+
+And this does count against us. We score each verdict against our label for the category that was asked, so an abstraction answer filed under api-stability is an api-stability false alarm, even on a class we labelled as having abstraction credit. Overall, 62% of its yes answers named another category.
+
+If we score by the model's own category instead, F1 goes from 27 to 67% and accuracy to 91%, which beats always-no. But that's exploratory: we chose this scoring after seeing the data, so it's a lead to test, not a result.
+-->
 
 ---
 
@@ -529,6 +653,14 @@ When a call fires, the model often names a **different** category. `analyseForTC
 <div class="key mt-2">Both DeepSeek models are <b>faster and cheaper</b>, and find more of the labelled credit (recall 40% → 80%). But <b>none beats always-no on accuracy</b>, and all three tie the pattern oracle at 4 / 6.</div>
 
 <p class="src">Only 5 "yes" pairs, so F1 gains are indicative. Source: study/runs/2026-11-18-deepseek-*/comparison.md</p>
+
+<!--
+Now the interesting part: do different models judge differently, and how do they compare on cost and speed? We reran the exact same study, same items, prompts, repeats and scoring, on two DeepSeek models, Flash and V4 Pro. Thinking was off for all three, so the conditions matched.
+
+Both DeepSeek models are much cheaper, under a cent per analysis against Sonnet's five and a half, and faster, at 3.5 and 7.6 seconds p95. Pro never flipped, and Flash flipped a bit more but stayed under 5%. They also find more of the real credit, 4 of 5 labelled positives against Sonnet's 2 of 5, which is why F1 roughly doubles. With only 5 yes answers, though, that's a two-answer difference.
+
+And the bottom line doesn't move: none of the three beats always-no on accuracy, and all three tie the pattern oracle at 4 of 6.
+-->
 
 ---
 
@@ -575,6 +707,14 @@ When a call fires, the model often names a **different** category. `analyseForTC
 
 <div class="key mt-1">7 of 11 disagreements are in <code>abstraction</code> and <code>api-stability</code>. DeepSeek fires on abstraction where Sonnet never does, catching credit <i>and</i> look-alikes. <b>A new model doesn't fix look-alikes; a payoff test in the prompts might.</b></div>
 
+<!--
+This table lists every pair where a DeepSeek model disagrees with Sonnet; green matches our label and red is wrong. Flash agrees with Sonnet on 41 of 48 pairs, and Pro on 38.
+
+Seven of the eleven disagreements are in abstraction and api-stability, the two weakest prompts. DeepSeek fires on abstraction where Sonnet never does, so it catches the real credit in the strategy and observer twins, but it also flags the observer look-alike. It's more willing to say yes, not more discerning. Pro even does worse on telling twins apart and fails H3.
+
+So a new model doesn't fix the look-alike problem. Asking the payoff question in the prompt might.
+-->
+
 ---
 layout: divider
 part: 5
@@ -584,6 +724,10 @@ minutes: 3 min
 # Limitations and Sprint 2
 
 What the numbers can't tell us yet, and what we do next
+
+<!--
+Finally, what these numbers can't tell us yet, and what we're doing next.
+-->
 
 ---
 
@@ -597,6 +741,12 @@ What the numbers can't tell us yet, and what we do next
 </div>
 
 <div class="key mt-5">Also: temperature 0 only, synthetic code, and the taxonomy may change upstream (PR #145), where GoF patterns are mechanisms, not credit; the APSEC draft describes 9 benefit categories, the code has 8.</div>
+
+<!--
+A few limitations. There's one labeller, the person who built the items, so nobody has independently checked the answers yet. The sample is small: six synthetic classes with only 5 yes answers, so a two-answer difference looks like a big jump. Five categories have no positive example, so for those we can only see false alarms, never misses.
+
+One more thing worth mentioning: the extension sends the full file path to the model, and in one manual test a folder name alone changed the verdict. The pilot sends only the file name, so its results aren't affected, but it's something we need to fix in the extension.
+-->
 
 ---
 
@@ -639,6 +789,14 @@ What the numbers can't tell us yet, and what we do next
 
 <p class="src">Pilot spend so far: $3.40 of an $11 budget (smoke test + two full runs), plus $0.26 for the two DeepSeek runs.</p>
 
+<!--
+There are eight items here, but labelling comes first. We'll write a labelling guide, have a second person label the current six classes blind so we can report agreement, and add more twin pairs, starting with the categories that have no positive examples.
+
+Then we add the payoff test to the prompts: each one has to name the change that gets cheaper and some evidence it's actually expected, with a new outcome for "the structure is there, but the credit isn't realised yet." We'll measure that against the larger, double-checked set, and retune OPRO to reward agreement with labels rather than consistency.
+
+In one sentence: teach the prompt to ask whether the design pays off, and give it enough labelled data to prove it.
+-->
+
 ---
 
 # References
@@ -656,6 +814,10 @@ What the numbers can't tell us yet, and what we do next
 
 <p class="src mt-4">Project data: SASUKE40/technicalcredit, study/README.md (pre-registration) and study/sprint-1-results.md (results).</p>
 
+<!--
+Our references are here. If you only read two, read the CACM article and the research agenda.
+-->
+
 ---
 layout: center
 class: text-center
@@ -665,3 +827,7 @@ class: text-center
 
 <p class="c-text2">Results: <code>study/sprint-1-results.md</code> · Pre-registration: <code>study/README.md</code></p>
 <p class="small c-muted mt-2">SASUKE40/technicalcredit</p>
+
+<!--
+All the data, the pre-registration and the full results are in the study folder of the repo. Thanks for listening, and we're happy to take questions.
+-->
