@@ -5,7 +5,7 @@ deckLabel: TC Detector · Final
 info: |
   Final presentation of the Technical Credit (TC) Detector VS Code extension:
   what we built, how it works, how we tested it, and what comes next.
-author: TechnicalCredit team
+author: Shilin Zhu, George Lin, Minyan Xu, Fengying Zeng
 layout: cover
 colorSchema: dark
 routerMode: hash
@@ -48,7 +48,14 @@ timer: countdown
   <div><b class="c-purple">Technical</b> · architecture, components, testing, reflection, artefacts</div>
 </div>
 
-<p class="small c-muted mt-5">TC VSCode Extension · Final review · Dec 2026</p>
+<div class="authors mt-6">
+  <div><b>Shilin Zhu</b><span>zhu.shili@northeastern.edu</span></div>
+  <div><b>George Lin</b><span>lin.geor@northeastern.edu</span></div>
+  <div><b>Minyan Xu</b><span>xu.minyan@northeastern.edu</span></div>
+  <div><b>Fengying Zeng</b><span>zeng.fen@northeastern.edu</span></div>
+</div>
+
+<p class="small c-muted mt-3">TC VSCode Extension · Final review · Dec 2026</p>
 
 ---
 
